@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>BarakahCollectief — Samen besparen, samen zegenen</title>
+<meta name="description" content="Sluit je aan bij onze groeiende gemeenschap. Bespaar collectief op energie, verzekeringen en telecom. Een deel van de winst gaat naar goede doelen.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    /* Hoofdpalet: rustig, vertrouwd, professioneel */
+    --primary: #1B4D3E;        /* Diepgroen, vertrouwen */
+    --primary-dark: #0E3D30;
+    --primary-light: #E8F3EF;
+    --secondary: #C17B3A;      /* Warm goudbruin */
+    --secondary-dark: #9D6128;
+    --secondary-light: #F7EDE0;
+    --accent: #2A9D8F;         /* Teal accent */
+    --gold: #D4AF37;
+
+    --gray-50: #F9FBF9;
+    --gray-100: #F0F4F2;
+    --gray-200: #E2E8E4;
+    --gray-300: #CDD5CE;
+    --gray-400: #94A39A;
+    --gray-500: #647A6E;
+    --gray-600: #4A5E54;
+    --gray-700: #33453D;
+    --gray-800: #1E2F28;
+    --gray-900: #0F1F19;
+
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.08);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.08);
+    --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.08);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: white;
+    color: var(--gray-800);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAVIGATIE */
+  .navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(255,255,255,0.98);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--gray-200);
+    z-index: 1000;
+    transition: box-shadow 0.2s;
+  }
+  .navbar.scrolled { box-shadow: var(--shadow-md); }
+
+  .nav-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary);
+    text-decoration: none;
+    letter-spacing: 0.3px;
+  }
+  .logo span {
+    font-weight: 400;
+    color: var(--secondary);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--gray-700);
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--primary); }
+
+  .nav-cta {
+    background: var(--secondary);
+    color: white !important;
+    padding: 0.6rem 1.4rem;
+    border-radius: 2rem;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--secondary-dark); }
+
+  .mobile-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--gray-800);
+  }
+
+  /* BUTTONS */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.85rem 1.75rem;
+    border-radius: 2rem;
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: white;
+  }
+  .btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+  }
+  .btn-secondary {
+    background: var(--secondary);
+    color: white;
+  }
+  .btn-secondary:hover {
+    background: var(--secondary-dark);
+    transform: translateY(-1px);
+  }
+  .btn-outline {
+    background: transparent;
+    border: 1.5px solid var(--gray-300);
+    color: var(--gray-700);
+  }
+  .btn-outline:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  /* HERO */
+  .hero {
+    padding: 8rem 2rem 5rem;
+    background: linear-gradient(135deg, var(--primary-light) 0%, white 60%, var(--secondary-light) 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(27, 77, 62, 0.08);
+    color: var(--primary);
+    padding: 0.4rem 1rem;
+    border-radius: 2rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .hero-title {
+    font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 1.25rem;
+    color: var(--gray-900);
+    letter-spacing: -0.5px;
+  }
+  .hero-title .highlight { color: var(--secondary); }
+
+  .hero-description {
+    font-size: 1.125rem;
+    color: var(--gray-600);
+    margin-bottom: 2rem;
+    max-width: 90%;
+    line-height: 1.65;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+
+  .trust-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--gray-200);
+  }
+  .trust-item { display: flex; flex-direction: column; gap: 0.25rem; }
+  .trust-score {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--primary);
+    line-height: 1;
+  }
+  .trust-label {
+    font-size: 0.85rem;
+    color: var(--gray-600);
+  }
+  .stars { color: var(--gold); letter-spacing: 2px; }
+
+  /* HERO VISUAL */
+  .hero-visual {
+    position: relative;
+    aspect-ratio: 4/5;
+    background: white;
+    border-radius: 1.5rem;
+    box-shadow: var(--shadow-xl);
+    padding: 2rem;
+    overflow: hidden;
+  }
+  .hero-visual-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+  }
+  .hero-visual-title {
+    font-size: 0.85rem;
+    color: var(--gray-500);
+    font-weight: 500;
+  }
+  .hero-visual-badge {
+    background: var(--primary-light);
+    color: var(--primary);
+    padding: 0.25rem 0.6rem;
+    border-radius: 1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .savings-card {
+    background: var(--primary);
+    color: white;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .savings-amount {
+    font-size: 2.25rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+  .savings-label {
+    font-size: 0.85rem;
+    opacity: 0.9;
+  }
+  .savings-detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--gray-100);
+    font-size: 0.9rem;
+  }
+  .savings-detail-row:last-child { border-bottom: none; }
+  .savings-detail-row span:last-child {
+    font-weight: 600;
+    color: var(--primary);
+  }
+  .donation-info {
+    background: var(--secondary-light);
+    border-radius: 0.75rem;
+    padding: 1rem;
+    margin-top: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.85rem;
+    color: var(--gray-700);
+  }
+  .donation-info strong { color: var(--secondary-dark); }
+
+  /* PARTNER BAR */
+  .partner-bar {
+    border-top: 1px solid var(--gray-200);
+    border-bottom: 1px solid var(--gray-200);
+    padding: 1.5rem 0;
+    background: var(--gray-50);
+  }
+  .partner-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2.5rem;
+    align-items: center;
+  }
+  .partner-label {
+    font-size: 0.8rem;
+    color: var(--gray-500);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 500;
+  }
+  .partner-logo {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--gray-600);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .partner-logo::before {
+    content: '✓';
+    color: var(--primary);
+    font-weight: 700;
+  }
+
+  /* SECTIES */
+  section { padding: 5rem 2rem; }
+  .section-container { max-width: 1280px; margin: 0 auto; }
+  .section-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .section-tag {
+    display: inline-block;
+    background: var(--primary-light);
+    color: var(--primary);
+    padding: 0.35rem 0.9rem;
+    border-radius: 2rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-size: clamp(1.85rem, 3.5vw, 2.5rem);
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--gray-900);
+    line-height: 1.25;
+    letter-spacing: -0.3px;
+  }
+  .section-subtitle {
+    font-size: 1.05rem;
+    color: var(--gray-600);
+    line-height: 1.6;
+  }
+
+  /* REVIEWS */
+  .reviews { background: white; }
+  .reviews-summary {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+  .reviews-score {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--primary);
+    line-height: 1;
+  }
+  .reviews-stars {
+    font-size: 1.5rem;
+    color: var(--gold);
+    margin: 0.5rem 0;
+    letter-spacing: 3px;
+  }
+  .reviews-count {
+    color: var(--gray-600);
+    font-size: 0.95rem;
+  }
+  .reviews-recommend {
+    margin-top: 0.5rem;
+    color: var(--gray-700);
+    font-weight: 500;
+  }
+  .review-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+  .review-card {
+    background: var(--gray-50);
+    border: 1px solid var(--gray-200);
+    border-radius: 1rem;
+    padding: 1.75rem;
+    transition: all 0.2s;
+  }
+  .review-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+  .review-stars {
+    color: var(--gold);
+    letter-spacing: 2px;
+    margin-bottom: 0.75rem;
+  }
+  .review-text {
+    color: var(--gray-700);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+    font-style: italic;
+  }
+  .review-author {
+    font-weight: 600;
+    color: var(--gray-800);
+    font-size: 0.9rem;
+  }
+  .review-meta {
+    font-size: 0.8rem;
+    color: var(--gray-500);
+    margin-top: 0.15rem;
+  }
+
+  /* DOELGROEPEN */
+  .doelgroepen { background: var(--gray-50); }
+  .doelgroepen-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.75rem;
+  }
+  .doelgroep-card {
+    background: white;
+    border-radius: 1rem;
+    padding: 2.25rem 2rem;
+    border: 1px solid var(--gray-200);
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .doelgroep-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--primary);
+  }
+  .doelgroep-card.mkb::before { background: var(--secondary); }
+  .doelgroep-card.moskee::before { background: var(--accent); }
+
+  .doelgroep-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: transparent;
+  }
+  .doelgroep-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 0.85rem;
+    background: var(--primary-light);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 1.25rem;
+    font-weight: 600;
+  }
+  .doelgroep-card.mkb .doelgroep-icon {
+    background: var(--secondary-light);
+    color: var(--secondary-dark);
+  }
+  .doelgroep-card.moskee .doelgroep-icon {
+    background: rgba(42, 157, 143, 0.1);
+    color: var(--accent);
+  }
+
+  .doelgroep-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.6rem;
+    color: var(--gray-900);
+    font-weight: 600;
+  }
+  .doelgroep-card > p {
+    color: var(--gray-600);
+    font-size: 0.95rem;
+    margin-bottom: 1.25rem;
+    line-height: 1.6;
+  }
+  .doelgroep-list {
+    list-style: none;
+    margin-bottom: 1.5rem;
+  }
+  .doelgroep-list li {
+    padding: 0.4rem 0 0.4rem 1.5rem;
+    position: relative;
+    color: var(--gray-700);
+    font-size: 0.9rem;
+  }
+  .doelgroep-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--primary);
+    font-weight: 700;
+  }
+  .card-link {
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    transition: gap 0.2s;
+  }
+  .card-link:hover { gap: 0.6rem; }
+
+  /* VOORDELEN */
+  .voordelen { background: white; }
+  .voordelen-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+  .voordeel-item {
+    padding: 1.75rem;
+    border-radius: 0.85rem;
+    border: 1px solid var(--gray-200);
+    background: white;
+    transition: all 0.2s;
+  }
+  .voordeel-item:hover {
+    border-color: var(--primary);
+    background: var(--gray-50);
+  }
+  .voordeel-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 0.6rem;
+    background: var(--primary-light);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+  }
+  .voordeel-item h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    color: var(--gray-900);
+  }
+  .voordeel-item p {
+    font-size: 0.9rem;
+    color: var(--gray-600);
+    line-height: 1.55;
+  }
+
+  /* GOEDE DOELEN */
+  .charity {
+    background: var(--primary);
+    color: white;
+  }
+  .charity .section-tag {
+    background: rgba(255,255,255,0.15);
+    color: var(--gold);
+  }
+  .charity .section-title { color: white; }
+  .charity .section-subtitle { color: rgba(255,255,255,0.85); }
+
+  .charity-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 3rem;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .charity-stat {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 3rem 2rem;
+    border-radius: 1.25rem;
+    text-align: center;
+  }
+  .charity-stat-number {
+    font-size: 4rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+  .charity-stat-label {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.9);
+    line-height: 1.5;
+  }
+  .charity-list {
+    list-style: none;
+  }
+  .charity-list li {
+    padding: 1.1rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+    display: flex;
+    gap: 1.25rem;
+    align-items: center;
+  }
+  .charity-list li:last-child { border-bottom: none; }
+  .charity-item-icon {
+    width: 44px;
+    height: 44px;
+    background: rgba(212, 175, 55, 0.15);
+    color: var(--gold);
+    border-radius: 0.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+    font-weight: 600;
+  }
+  .charity-item-title {
+    font-weight: 600;
+    margin-bottom: 0.15rem;
+  }
+  .charity-item-desc {
+    font-size: 0.875rem;
+    color: rgba(255,255,255,0.75);
+  }
+
+  /* HOE WERKT HET */
+  .how-it-works { background: var(--gray-50); }
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+    position: relative;
+  }
+  .step {
+    text-align: center;
+    position: relative;
+  }
+  .step-number {
+    width: 56px;
+    height: 56px;
+    background: white;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 0 auto 1.25rem;
+    position: relative;
+    z-index: 1;
+  }
+  .step h4 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--gray-900);
+  }
+  .step p {
+    color: var(--gray-600);
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  /* PRODUCTEN */
+  .products { background: white; }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.25rem;
+  }
+  .product-card {
+    background: var(--gray-50);
+    border: 1px solid var(--gray-200);
+    border-radius: 0.85rem;
+    padding: 1.75rem 1.25rem;
+    text-align: center;
+    transition: all 0.2s;
+  }
+  .product-card:hover {
+    border-color: var(--secondary);
+    background: white;
+    box-shadow: var(--shadow-md);
+    transform: translateY(-3px);
+  }
+  .product-icon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 1rem;
+    background: white;
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    box-shadow: var(--shadow-sm);
+    color: var(--primary);
+  }
+  .product-card h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+    color: var(--gray-900);
+  }
+  .product-card p {
+    font-size: 0.85rem;
+    color: var(--gray-600);
+  }
+
+  /* FORMS */
+  .forms-section { background: var(--gray-50); }
+  .forms-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+  .form-card {
+    background: white;
+    border-radius: 1.25rem;
+    padding: 2.5rem;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--gray-200);
+  }
+  .form-card h3 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+    color: var(--gray-900);
+  }
+  .form-card .form-desc {
+    color: var(--gray-600);
+    font-size: 0.95rem;
+    margin-bottom: 1.75rem;
+  }
+  .form-group { margin-bottom: 1.15rem; }
+  .form-group label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 500;
+    font-size: 0.875rem;
+    color: var(--gray-700);
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--gray-300);
+    border-radius: 0.6rem;
+    font-size: 0.95rem;
+    font-family: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    background: white;
+    color: var(--gray-800);
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(27, 77, 62, 0.1);
+  }
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .form-check {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+    margin: 1.25rem 0;
+    font-size: 0.85rem;
+    color: var(--gray-600);
+    line-height: 1.5;
+  }
+  .form-check input {
+    width: auto;
+    margin-top: 0.2rem;
+    accent-color: var(--primary);
+  }
+  .form-card .btn { width: 100%; }
+
+  /* UPLOAD ZONE */
+  .upload-zone {
+    border: 2px dashed var(--gray-300);
+    border-radius: 0.75rem;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: var(--gray-50);
+    display: block;
+  }
+  .upload-zone:hover, .upload-zone.dragover {
+    border-color: var(--primary);
+    background: var(--primary-light);
+  }
+  .upload-icon {
+    font-size: 1.75rem;
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--primary);
+  }
+  .upload-zone strong {
+    color: var(--gray-800);
+    display: block;
+    margin-bottom: 0.25rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .upload-zone small {
+    color: var(--gray-500);
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+  .upload-zone input[type="file"] { display: none; }
+
+  .file-list {
+    margin-top: 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .file-item {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    padding: 0.6rem 0.85rem;
+    border-radius: 0.5rem;
+    font-size: 0.85rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .remove-file {
+    background: none;
+    border: none;
+    color: var(--primary);
+    cursor: pointer;
+    font-size: 1.2rem;
+    line-height: 1;
+    padding: 0 0.3rem;
+    font-weight: 700;
+  }
+  .remove-file:hover { color: var(--secondary-dark); }
+
+  /* QUOTE BOX */
+  .quote-section {
+    background: white;
+    padding: 4rem 2rem;
+  }
+  .quote-box {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 3rem 2rem;
+    background: var(--primary-light);
+    border-radius: 1.25rem;
+    border-left: 4px solid var(--secondary);
+  }
+  .quote-text {
+    font-size: 1.25rem;
+    color: var(--gray-800);
+    font-style: italic;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+  .quote-attribution {
+    font-size: 0.9rem;
+    color: var(--gray-600);
+    font-weight: 500;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--gray-900);
+    color: rgba(255,255,255,0.8);
+    padding: 4rem 2rem 2rem;
+  }
+  .footer-grid {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .footer-brand .logo {
+    color: white;
+    margin-bottom: 1rem;
+    display: inline-block;
+  }
+  .footer-brand .logo span { color: var(--gold); }
+  .footer-brand p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    max-width: 320px;
+  }
+  .footer-col h5 {
+    color: white;
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+  }
+  .footer-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .footer-col a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--gold); }
+
+  .footer-bottom {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding-top: 2rem;
+    text-align: center;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* MODAL */
+  .modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 31, 25, 0.75);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    backdrop-filter: blur(4px);
+  }
+  .modal.active { display: flex; }
+  .modal-content {
+    background: white;
+    border-radius: 1.25rem;
+    padding: 2.5rem;
+    max-width: 460px;
+    width: 100%;
+    text-align: center;
+    box-shadow: var(--shadow-xl);
+  }
+  .modal-icon {
+    width: 70px;
+    height: 70px;
+    background: var(--primary-light);
+    color: var(--primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    margin: 0 auto 1.25rem;
+    font-weight: 700;
+  }
+  .modal-content h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+    color: var(--gray-900);
+  }
+  .modal-content p {
+    color: var(--gray-600);
+    margin-bottom: 1.75rem;
+    line-height: 1.6;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 968px) {
+    .hero-container { grid-template-columns: 1fr; gap: 3rem; }
+    .hero-visual { max-width: 420px; margin: 0 auto; }
+    .charity-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .forms-container { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+  }
+  @media (max-width: 768px) {
+    .mobile-toggle { display: block; }
+    .nav-links {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: white;
+      flex-direction: column;
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid var(--gray-200);
+      box-shadow: var(--shadow-lg);
+    }
+    .nav-links.active { display: flex; }
+    .nav-links a { width: 100%; }
+    .form-row { grid-template-columns: 1fr; }
+    section { padding: 3.5rem 1.5rem; }
+    .hero { padding: 7rem 1.5rem 3rem; }
+    .form-card { padding: 2rem 1.5rem; }
+    .trust-row { gap: 1.5rem; }
+    .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .partner-container { gap: 1.25rem; }
+  }
+  @media (max-width: 480px) {
+    .hero-actions { flex-direction: column; }
+    .hero-actions .btn { width: 100%; }
+    .reviews-score { font-size: 3rem; }
+    .charity-stat-number { font-size: 4rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATIE -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="#" class="logo">Barakah<span>Collectief</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#doelgroepen">Voor wie</a></li>
+      <li><a href="#voordelen">Voordelen</a></li>
+      <li><a href="#goededoelen">Goede doelen</a></li>
+      <li><a href="#hoe">Hoe werkt het</a></li>
+      <li><a href="#registreren" class="nav-cta">Word lid</a></li>
+    </ul>
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">☰</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-container">
+    <div>
+      <div class="hero-badge">Samen sterker, samen sparen</div>
+      <h1 class="hero-title">De kracht van een <span class="highlight">collectief</span> in jouw voordeel</h1>
+      <p class="hero-description">
+        Sluit je aan bij onze gemeenschap en profiteer van scherpe collectieve tarieven op energie, verzekeringen, telecom en meer. Voor consumenten, MKB ondernemers en moskeeën. Een deel van onze winst gaat direct naar projecten die mensen versterken.
+      </p>
+      <div class="hero-actions">
+        <a href="#registreren" class="btn btn-primary">Word lid en bereken voordeel →</a>
+        <a href="#hoe" class="btn btn-outline">Zo werkt het</a>
+      </div>
+      <div class="trust-row">
+        <div class="trust-item">
+          <span class="trust-score">10.000+</span>
+          <span class="trust-label">Leden gemeenschap</span>
+        </div>
+        <div class="trust-item">
+          <span class="trust-score">♥</span>
+          <span class="trust-label">Vast deel winst naar goede doelen</span>
+        </div>
+        <div class="trust-item">
+          <span class="trust-score">8,9</span>
+          <span class="trust-label stars">★★★★★</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero visual: voorbeeld besparing -->
+    <div class="hero-visual">
+      <div class="hero-visual-header">
+        <span class="hero-visual-title">Mijn voordeel overzicht</span>
+        <span class="hero-visual-badge">Voorbeeld</span>
+      </div>
+      <div class="savings-card">
+        <div class="savings-amount">€ 487</div>
+        <div class="savings-label">Geschat jaarlijks voordeel</div>
+      </div>
+      <div class="savings-detail-row">
+        <span>Energie (groene stroom)</span>
+        <span>€ 245</span>
+      </div>
+      <div class="savings-detail-row">
+        <span>Zorgverzekering collectief</span>
+        <span>€ 142</span>
+      </div>
+      <div class="savings-detail-row">
+        <span>Telecom &amp; internet</span>
+        <span>€ 100</span>
+      </div>
+      <div class="donation-info">
+        <strong>♥</strong>
+        <span>Een vast deel van de winst gaat structureel naar goede doelen</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNER BAR -->
+<div class="partner-bar">
+  <div class="partner-container">
+    <span class="partner-label">Vertrouwde partners</span>
+    <span class="partner-logo">Energiecollectief NL</span>
+    <span class="partner-logo">Zorg &amp; Zekerheid</span>
+    <span class="partner-logo">Odido Zakelijk</span>
+    <span class="partner-logo">Nationale Tankkaart</span>
+    <span class="partner-logo">Interpolis Partner</span>
+  </div>
+</div>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="section-container">
+    <div class="reviews-summary">
+      <div class="reviews-score">8,9</div>
+      <div class="reviews-stars">★★★★★</div>
+      <div class="reviews-count">Gebaseerd op 4.872 ledenbeoordelingen</div>
+      <p class="reviews-recommend">93% van de leden beveelt BarakahCollectief aan</p>
+    </div>
+    <div class="review-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Besparen met een goed gevoel. Mijn energiekosten zijn omlaag en ik weet dat een deel naar waterputten gaat. Echt een fijne ervaring."</p>
+        <div class="review-author">Fatima</div>
+        <div class="review-meta">Amsterdam · Lid sinds 2023</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Eindelijk een collectief dat echt naar je luistert. Ze denken mee over de beste verzekering en de overstap was heel soepel."</p>
+        <div class="review-author">Youssef</div>
+        <div class="review-meta">Rotterdam · Lid sinds 2024</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★☆</div>
+        <p class="review-text">"Transparant en betrouwbaar. Mooi dat je kunt kiezen: korting uitbetaald of laten doneren. Ik kies voor beide."</p>
+        <div class="review-author">Ahmed</div>
+        <div class="review-meta">Utrecht · Lid sinds 2022</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Het voelt alsof we ergens deel van uitmaken. Geen anonieme club, maar een echte gemeenschap met een hoger doel."</p>
+        <div class="review-author">Layla</div>
+        <div class="review-meta">Den Haag · Lid sinds 2023</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOELGROEPEN -->
+<section class="doelgroepen" id="doelgroepen">
+  <div class="section-container">
+    <div class="section-header">
+      <span class="section-tag">Voor wie</span>
+      <h2 class="section-title">Eén platform, drie krachtige doelgroepen</h2>
+      <p class="section-subtitle">Of je nu consument bent, ondernemer of een moskee bestuurt: bij BarakahCollectief vind je voordelen die passen bij jouw situatie.</p>
+    </div>
+    <div class="doelgroepen-grid">
+      <div class="doelgroep-card">
+        <div class="doelgroep-icon">👪</div>
+        <h3>Voor consumenten</h3>
+        <p>Voordeel op je vaste lasten via onze collectieve onderhandelingskracht.</p>
+        <ul class="doelgroep-list">
+          <li>Energie (gas, stroom, groen)</li>
+          <li>Zorgverzekering</li>
+          <li>Telecom en internet</li>
+          <li>Auto en woonverzekering</li>
+          <li>Vertrouwde partners</li>
+        </ul>
+        <a href="#registreren" class="card-link">Word lid →</a>
+      </div>
+
+      <div class="doelgroep-card mkb">
+        <div class="doelgroep-icon">🏪</div>
+        <h3>Voor MKB ondernemers</h3>
+        <p>Toegang tot zakelijke voordelen, een netwerk en gunstige tarieven voor ondernemers.</p>
+        <ul class="doelgroep-list">
+          <li>Zakelijke energie en telecom</li>
+          <li>Verzekeringen en administratie</li>
+          <li>Pinautomaten en betaaldiensten</li>
+          <li>Ondernemersnetwerk</li>
+          <li>Oplossingen op maat</li>
+        </ul>
+        <a href="#offerte" class="card-link">Vraag offerte aan →</a>
+      </div>
+
+      <div class="doelgroep-card moskee">
+        <div class="doelgroep-icon">🕌</div>
+        <h3>Voor moskeeën</h3>
+        <p>Gunstige tarieven voor moskeeën en stichtingen, zodat meer middelen overblijven voor de gemeenschap.</p>
+        <ul class="doelgroep-list">
+          <li>Energiecontracten op maat</li>
+          <li>Beveiliging en alarmsystemen</li>
+          <li>Schoonmaak en onderhoud</li>
+          <li>Verzekeringen voor gebouwen</li>
+          <li>Donatieplatformen en ICT</li>
+        </ul>
+        <a href="#offerte" class="card-link">Aansluiten →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VOORDELEN -->
+<section class="voordelen" id="voordelen">
+  <div class="section-container">
+    <div class="section-header">
+      <span class="section-tag">Voordelen</span>
+      <h2 class="section-title">Waarom kiezen voor BarakahCollectief?</h2>
+      <p class="section-subtitle">Wij zetten onze gezamenlijke kracht in om voor jou de beste afspraken te maken. Eerlijk, transparant en met een hoger doel.</p>
+    </div>
+    <div class="voordelen-grid">
+      <div class="voordeel-item">
+        <div class="voordeel-icon">€</div>
+        <h4>Collectief voordeel</h4>
+        <p>Scherpe tarieven op je vaste lasten via collectieve afspraken met vertrouwde leveranciers.</p>
+      </div>
+      <div class="voordeel-item">
+        <div class="voordeel-icon">✓</div>
+        <h4>Vertrouwde partners</h4>
+        <p>Alleen leveranciers die onze normen en waarden respecteren en zich houden aan onze afspraken.</p>
+      </div>
+      <div class="voordeel-item">
+        <div class="voordeel-icon">♥</div>
+        <h4>Bijdrage aan goede doelen</h4>
+        <p>Een vast deel van onze winst gaat direct naar projecten die mensen wereldwijd versterken.</p>
+      </div>
+      <div class="voordeel-item">
+        <div class="voordeel-icon">↻</div>
+        <h4>Eenvoudig overstappen</h4>
+        <p>Wij regelen de overstap, opzeggingen en aanmeldingen. Jij geniet alleen van het resultaat.</p>
+      </div>
+      <div class="voordeel-item">
+        <div class="voordeel-icon">⌂</div>
+        <h4>Persoonlijk contact</h4>
+        <p>Nederlandstalige service in jouw taal en op jouw tempo. Geen wachtrijen, wel echte mensen.</p>
+      </div>
+      <div class="voordeel-item">
+        <div class="voordeel-icon">⌹</div>
+        <h4>Transparant en eerlijk</h4>
+        <p>Geen verborgen kosten, geen kleine lettertjes. Wat je ziet is wat je krijgt.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GOEDE DOELEN -->
+<section class="charity" id="goededoelen">
+  <div class="section-container">
+    <div class="section-header">
+      <span class="section-tag">Sadaqah jariyah</span>
+      <h2 class="section-title">Besparen én bijdragen, tegelijk</h2>
+      <p class="section-subtitle">Door lid te worden profiteer jij van voordeel én steun je projecten die mensen wereldwijd versterken.</p>
+    </div>
+    <div class="charity-grid">
+      <div class="charity-stat">
+        <div class="charity-stat-number">♥</div>
+        <div class="charity-stat-label">Een vast deel van onze winst gaat structureel naar goede doelen</div>
+      </div>
+      <div>
+        <h3 style="font-size: 1.35rem; margin-bottom: 1.25rem; color: white;">Waar gaat de bijdrage naartoe?</h3>
+        <ul class="charity-list">
+          <li>
+            <div class="charity-item-icon">🕌</div>
+            <div>
+              <div class="charity-item-title">Moskee ondersteuning</div>
+              <div class="charity-item-desc">Onderhoud, energie en uitbreiding</div>
+            </div>
+          </li>
+          <li>
+            <div class="charity-item-icon">📚</div>
+            <div>
+              <div class="charity-item-title">Onderwijs en jeugd</div>
+              <div class="charity-item-desc">Onderwijsprogramma's en jongerenprojecten</div>
+            </div>
+          </li>
+          <li>
+            <div class="charity-item-icon">🍲</div>
+            <div>
+              <div class="charity-item-title">Voedselhulp en iftar</div>
+              <div class="charity-item-desc">Lokale voedselbanken en Ramadan projecten</div>
+            </div>
+          </li>
+          <li>
+            <div class="charity-item-icon">🌍</div>
+            <div>
+              <div class="charity-item-title">Wereldwijde hulp</div>
+              <div class="charity-item-desc">Waterputten, wezen en noodhulp</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOE WERKT HET -->
+<section class="how-it-works" id="hoe">
+  <div class="section-container">
+    <div class="section-header">
+      <span class="section-tag">Hoe werkt het</span>
+      <h2 class="section-title">In vier eenvoudige stappen aangesloten</h2>
+      <p class="section-subtitle">Wij maken het je zo makkelijk mogelijk. Inschrijven duurt minder dan twee minuten.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step">
+        <div class="step-number">1</div>
+        <h4>Registreer gratis</h4>
+        <p>Maak in twee minuten een account aan. Geen verplichtingen, geen kosten.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">2</div>
+        <h4>Vraag een offerte aan</h4>
+        <p>Geef aan waarop je wilt besparen. Wij berekenen jouw voordeel.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">3</div>
+        <h4>Bekijk je voorstel</h4>
+        <p>Ontvang binnen 24 uur een transparant overzicht op maat.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">4</div>
+        <h4>Wij regelen de overstap</h4>
+        <p>Akkoord? Dan zorgen wij voor de rest. Jij bespaart direct.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTEN -->
+<section class="products" id="producten">
+  <div class="section-container">
+    <div class="section-header">
+      <span class="section-tag">Producten</span>
+      <h2 class="section-title">Waarop kun je besparen?</h2>
+      <p class="section-subtitle">Kies één product of meerdere. Hoe meer je combineert, hoe groter het voordeel.</p>
+    </div>
+    <div class="products-grid">
+      <div class="product-card">
+        <div class="product-icon">⚡</div>
+        <h4>Energie</h4>
+        <p>Groene stroom en gas</p>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">+</div>
+        <h4>Zorgverzekering</h4>
+        <p>Collectief voordeel</p>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">📱</div>
+        <h4>Mobiel en internet</h4>
+        <p>Scherpe bundels</p>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">🚗</div>
+        <h4>Autoverzekering</h4>
+        <p>WA en casco voordeel</p>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">⛽</div>
+        <h4>Tankkaart</h4>
+        <p>Landelijk netwerk</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE / WAARDEN -->
+<section class="quote-section">
+  <div class="quote-box">
+    <p class="quote-text">"En doe goed aan anderen, zoals het goede aan jou is gedaan."</p>
+    <p class="quote-attribution">Samen bouwen wij aan een collectief met barakah</p>
+  </div>
+</section>
+
+<!-- FORMS -->
+<section class="forms-section" id="registreren">
+  <div class="section-container">
+    <div class="section-header">
+      <span class="section-tag">Aan de slag</span>
+      <h2 class="section-title">Word lid of vraag direct een offerte aan</h2>
+      <p class="section-subtitle">Beide gratis en zonder verplichtingen. Wij nemen binnen 24 uur contact op.</p>
+    </div>
+    <div class="forms-container">
+      <!-- REGISTREREN -->
+      <div class="form-card">
+        <h3>Account aanmaken</h3>
+        <p class="form-desc">Word lid van BarakahCollectief en ontvang direct toegang tot alle voordelen.</p>
+        <form onsubmit="handleRegistratie(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Voornaam</label>
+              <input type="text" required placeholder="Ahmed">
+            </div>
+            <div class="form-group">
+              <label>Achternaam</label>
+              <input type="text" required placeholder="El Yamani">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>E-mailadres</label>
+            <input type="email" required placeholder="naam@voorbeeld.nl">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Telefoon</label>
+              <input type="tel" required placeholder="06 12345678">
+            </div>
+            <div class="form-group">
+              <label>Postcode</label>
+              <input type="text" required placeholder="1234 AB">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Ik registreer als</label>
+            <select required>
+              <option value="">Maak een keuze</option>
+              <option>Consument / particulier</option>
+              <option>MKB ondernemer</option>
+              <option>Moskee / stichting</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Wachtwoord</label>
+            <input type="password" required placeholder="Minimaal 8 tekens" minlength="8">
+          </div>
+          <div class="form-check">
+            <input type="checkbox" required id="terms">
+            <label for="terms">Ik ga akkoord met de algemene voorwaarden en privacyverklaring.</label>
+          </div>
+          <button type="submit" class="btn btn-primary">Account aanmaken</button>
+        </form>
+      </div>
+
+      <!-- OFFERTE -->
+      <div class="form-card" id="offerte">
+        <h3>Offerte aanvragen</h3>
+        <p class="form-desc">Geef aan waarop je wilt besparen. Wij berekenen je voordeel kosteloos.</p>
+        <form onsubmit="handleOfferte(event)">
+          <div class="form-group">
+            <label>Naam</label>
+            <input type="text" required placeholder="Voor en achternaam">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>E-mailadres</label>
+              <input type="email" required placeholder="naam@voorbeeld.nl">
+            </div>
+            <div class="form-group">
+              <label>Telefoon</label>
+              <input type="tel" required placeholder="06 12345678">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Type aanvrager</label>
+            <select required>
+              <option value="">Maak een keuze</option>
+              <option>Consument</option>
+              <option>MKB ondernemer</option>
+              <option>Moskee / stichting</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Waarvoor wil je een offerte?</label>
+            <select required>
+              <option value="">Selecteer een dienst</option>
+              <option>Energie (gas en stroom)</option>
+              <option>Zorgverzekering</option>
+              <option>Telecom en internet</option>
+              <option>Auto of woonverzekering</option>
+              <option>Zakelijke diensten (MKB)</option>
+              <option>Diensten voor moskee</option>
+              <option>Anders of meerdere</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Toelichting (optioneel)</label>
+            <textarea rows="3" placeholder="Vertel iets over je huidige situatie of wensen"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Documenten uploaden (optioneel)</label>
+            <label class="upload-zone" id="uploadZone">
+              <span class="upload-icon">📎</span>
+              <strong>Sleep bestanden hierheen of klik om te uploaden</strong>
+              <small>Bv. huidige contracten of jaarafrekeningen. PDF, JPG, PNG of DOCX (max. 10 MB per bestand)</small>
+              <input type="file" id="fileInput" multiple accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
+            </label>
+            <div class="file-list" id="fileList"></div>
+          </div>
+          <div class="form-check">
+            <input type="checkbox" required id="terms2">
+            <label for="terms2">Ja, ik wil vrijblijvend contact over een passend voorstel.</label>
+          </div>
+          <button type="submit" class="btn btn-secondary">Offerte aanvragen</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="logo">Barakah<span>Collectief</span></a>
+      <p>Samen sterker. Collectieve voordelen in Nederland, met een vast deel van onze winst direct naar goede doelen.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Platform</h5>
+      <ul>
+        <li><a href="#doelgroepen">Voor wie</a></li>
+        <li><a href="#voordelen">Voordelen</a></li>
+        <li><a href="#hoe">Hoe werkt het</a></li>
+        <li><a href="#goededoelen">Goede doelen</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Account</h5>
+      <ul>
+        <li><a href="#registreren">Registreren</a></li>
+        <li><a href="#offerte">Offerte aanvragen</a></li>
+        <li><a href="#">Inloggen</a></li>
+        <li><a href="#">Mijn voordeel</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="mailto:info@barakahcollectief.nl">info@barakahcollectief.nl</a></li>
+        <li><a href="tel:+31201234567">020 123 45 67</a></li>
+        <li><a href="#">Veelgestelde vragen</a></li>
+        <li><a href="#">Privacy en voorwaarden</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 BarakahCollectief. Samen besparen, samen zegenen.
+  </div>
+</footer>
+
+<!-- SUCCESS MODAL -->
+<div class="modal" id="successModal">
+  <div class="modal-content">
+    <div class="modal-icon">✓</div>
+    <h3 id="modalTitle">Gelukt</h3>
+    <p id="modalText">Bedankt voor je aanvraag. Wij nemen binnen 24 uur contact met je op.</p>
+    <button class="btn btn-primary" onclick="closeModal()">Sluiten</button>
+  </div>
+</div>
+
+<script>
+  // Mobile menu
+  const toggleBtn = document.getElementById('mobileToggle');
+  const navLinks = document.getElementById('navLinks');
+  toggleBtn.addEventListener('click', () => navLinks.classList.toggle('active'));
+
+  // Navbar shadow on scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 10);
+  });
+
+  // Smooth scroll + close mobile menu
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const href = this.getAttribute('href');
+      if (href === '#') return;
+      const target = document.querySelector(href);
+      if (target) {
+        e.preventDefault();
+        const offset = 80;
+        const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+        window.scrollTo({ top, behavior: 'smooth' });
+        navLinks.classList.remove('active');
+      }
+    });
+  });
+
+  // File upload
+  const fileInput = document.getElementById('fileInput');
+  const uploadZone = document.getElementById('uploadZone');
+  const fileList = document.getElementById('fileList');
+  let uploadedFiles = [];
+
+  function renderFiles() {
+    fileList.innerHTML = '';
+    uploadedFiles.forEach((file, index) => {
+      const item = document.createElement('div');
+      item.className = 'file-item';
+      const sizeKB = (file.size / 1024).toFixed(0);
+      const sizeLabel = sizeKB > 1024 ? (sizeKB/1024).toFixed(1) + ' MB' : sizeKB + ' KB';
+      item.innerHTML = `<span>📄 ${file.name} <small style="opacity:0.7;">(${sizeLabel})</small></span>
+        <button type="button" class="remove-file" aria-label="Verwijderen">×</button>`;
+      item.querySelector('.remove-file').addEventListener('click', () => {
+        uploadedFiles.splice(index, 1);
+        renderFiles();
+      });
+      fileList.appendChild(item);
+    });
+  }
+
+  function addFiles(files) {
+    Array.from(files).forEach(file => {
+      if (file.size > 10 * 1024 * 1024) {
+        alert(`"${file.name}" is groter dan 10 MB en wordt overgeslagen.`);
+        return;
+      }
+      uploadedFiles.push(file);
+    });
+    renderFiles();
+  }
+
+  if (fileInput) {
+    fileInput.addEventListener('change', (e) => addFiles(e.target.files));
+    ['dragover', 'dragenter'].forEach(evt => {
+      uploadZone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        uploadZone.classList.add('dragover');
+      });
+    });
+    ['dragleave', 'drop'].forEach(evt => {
+      uploadZone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        uploadZone.classList.remove('dragover');
+      });
+    });
+    uploadZone.addEventListener('drop', (e) => {
+      addFiles(e.dataTransfer.files);
+    });
+  }
+
+  // Form handlers
+  function handleRegistratie(e) {
+    e.preventDefault();
+    document.getElementById('modalTitle').textContent = 'Welkom bij BarakahCollectief';
+    document.getElementById('modalText').textContent = 'Je account is aangemaakt. Bekijk je e-mail voor de bevestiging.';
+    document.getElementById('successModal').classList.add('active');
+    e.target.reset();
+  }
+
+  function handleOfferte(e) {
+    e.preventDefault();
+    const count = uploadedFiles.length;
+    const filesMsg = count > 0 ? ` Je hebt ${count} bestand${count>1?'en':''} meegestuurd.` : '';
+    document.getElementById('modalTitle').textContent = 'Aanvraag ontvangen';
+    document.getElementById('modalText').textContent = 'Bedankt. Wij nemen binnen 24 uur contact op met een passend voorstel.' + filesMsg;
+    document.getElementById('successModal').classList.add('active');
+    uploadedFiles = [];
+    renderFiles();
+    e.target.reset();
+  }
+
+  function closeModal() {
+    document.getElementById('successModal').classList.remove('active');
+  }
+
+  // Close modal on backdrop click
+  document.getElementById('successModal').addEventListener('click', (e) => {
+    if (e.target.id === 'successModal') closeModal();
+  });
+</script>
+
+</body>
+</html>
